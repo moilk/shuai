@@ -8,7 +8,7 @@
 | Rust targets `aarch64-apple-ios`, `aarch64-apple-ios-sim`, `aarch64-apple-darwin` | xcframework slices |
 | Rust targets `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl` | `shuai-agent` |
 | zig + `cargo-zigbuild` | cross-linking `shuai-agent` from macOS |
-| Xcode with the iOS 18 SDK or newer | Swift package and app (CI: Xcode 26.6) |
+| Xcode with the iOS 26 SDK or newer | Swift package and app. The app deploys to iPadOS 18 or newer. |
 | XcodeGen | generating `apple/App/Shuai.xcodeproj` |
 | tmux (optional) | real-tmux tests |
 

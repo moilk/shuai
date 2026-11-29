@@ -102,19 +102,17 @@ landscape (⌘←) and run:
 ```sh
 xcrun simctl status_bar <udid> override --time "2007-01-09T01:41:00.000Z" \
   --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode notSupported
-xcrun simctl launch <udid> <bundle id> -uiTesting -debugAgentFixture
-xcrun simctl io <udid> screenshot shot.png                        # after ~10 s
+xcrun simctl launch --terminate-running-process <udid> <bundle id> -uiTesting -debugAgentFixture
+# When the approval card appears, dismiss the software keyboard if it is visible.
+xcrun simctl io <udid> screenshot shot.png
 sips -Z 1800 shot.png --out shot-1800.png
 cwebp -q 88 -m 6 -sharp_yuv shot-1800.png -o docs/assets/integration.webp
 ```
 
 Use `simctl io`: `XCUIScreen` and `XCUIApplication` screenshots of a rotated simulator come out
 sideways. The time is UTC and renders as 9:41 AM in UTC+8; pick the matching value for your zone.
-The on-screen keyboard appears only after the terminal is tapped, so do not tap before capturing.
-A simulator without a connected hardware keyboard shows the software keyboard over the terminal; shut
-the simulator down and boot it again before capturing. A reboot also resets the orientation to
-portrait; rotate it back with `XCUIDevice.shared.orientation = .landscapeLeft` from a throwaway UI
-test (the rotation outlives the test).
+Leave the terminal unfocused after dismissing the software keyboard so the sidebar toolbar remains
+visible.
 
 ## Flaky tests
 

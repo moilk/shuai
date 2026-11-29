@@ -76,10 +76,9 @@ The app is always tested against the normal (non-testkit) xcframework, the one t
 
 ## Xcode version
 
-The `apple-*` jobs use the default Xcode of the `macos-latest` runner image (Xcode 26.6 at the time of
-writing), which may be older than the Xcode you develop with. Avoid constructs that only a newer
-Swift compiler accepts; for example, write `_ = expr` in a closure that must return `Void` instead
-of relying on a single-expression closure whose value type differs.
+The `apple-*` jobs use the default Xcode on the `macos-latest` runner. The **Set up job** log lists
+the runner image and its installed software. Use the CI toolchain when reproducing compiler and
+simulator differences locally.
 
 ## Not covered by CI
 
