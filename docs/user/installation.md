@@ -1,19 +1,19 @@
 # Installing on an iPad
 
-shuai is not on the App Store or TestFlight. You build it from source and install it on your own
-iPad from Xcode. A free Apple ID is enough; the trade-off is that free provisioning profiles
-expire after 7 days (see [Re-signing every 7 days](#re-signing-every-7-days)).
+Build Shuai from source on a Mac, then use Xcode to sign and install it on your iPad.
+A free Apple Account can use Xcode's Personal Team for installation.
+[Apple Personal Team requirements](https://developer.apple.com/help/account/basics/about-your-developer-account/)
 
 ## Requirements
 
 | Item | Notes |
 |---|---|
-| Mac with Xcode | A recent Xcode with the iOS 18 SDK or newer (CI builds with Xcode 26.6). If `xcode-select -p` points at the Command Line Tools, set `DEVELOPER_DIR` to your Xcode.app's `Contents/Developer` directory for every command below. |
+| Mac with Xcode | Xcode with the iOS 26 SDK or newer. If `xcode-select -p` points at the Command Line Tools, set `DEVELOPER_DIR` to Xcode's `Contents/Developer` directory. |
 | iPad on iPadOS 18 or newer | The app targets iPad only (deployment target 18.0). |
 | Rust (rustup, stable) | `rustup target add aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin x86_64-unknown-linux-musl aarch64-unknown-linux-musl` |
 | XcodeGen | `brew install xcodegen` |
 | zig + cargo-zigbuild | Cross-compile the server-side `shuai-agent`: `brew install zig` and `cargo install cargo-zigbuild --locked` |
-| Apple ID | Signed in under Xcode > Settings > Accounts. A free account works. |
+| Apple Account | Sign in under **Xcode → Settings → Apple Accounts**. |
 
 ## Build
 
@@ -45,22 +45,18 @@ in `project.yml`). Debug builds only warn, but the app then cannot enable AI int
 
 Signing lives in two xcconfig files, never in the generated project:
 
-- `apple/App/Signing.xcconfig` (committed): device builds are unsigned by default, so CI and fresh
-  clones build without an Apple account.
-- `apple/App/Local.xcconfig` (gitignored, included by `Signing.xcconfig`): your personal values.
-
-Do not edit signing in Xcode's Signing & Capabilities tab: the next `xcodegen generate` discards it.
+- `apple/App/Signing.xcconfig` sets the project defaults.
+- `apple/App/Local.xcconfig` contains your development team and app identifier. XcodeGen reads it
+  through `Signing.xcconfig` whenever it regenerates the project.
 
 1. Copy the template:
    ```sh
    cp apple/App/Local.xcconfig.example apple/App/Local.xcconfig
    ```
 2. Edit `apple/App/Local.xcconfig`:
-   - `DEVELOPMENT_TEAM`: your Team ID (Xcode > Settings > Accounts > your Apple ID > Personal Team).
-   - `SHUAI_BUNDLE_ID`: a bundle id nobody else has registered, for example
-     `io.github.<your-name>.shuai`. The default `io.github.moilk.shuai` is taken and a free account
-     reports "Failed to register bundle identifier". Test targets derive `<SHUAI_BUNDLE_ID>.tests`
-     and `.uitests` automatically.
+   - `DEVELOPMENT_TEAM` is your Team ID in Xcode.
+   - `SHUAI_BUNDLE_ID` is a unique identifier for your team, such as `io.github.<your-name>.shuai`.
+     Keep the same identifier when updating an existing installation.
    - Keep `CODE_SIGNING_ALLOWED = YES`.
 3. Regenerate: `cd apple/App && xcodegen generate`, open `Shuai.xcodeproj` and check that the
    Signing section shows your team without errors.
@@ -70,24 +66,21 @@ Do not edit signing in Xcode's Signing & Capabilities tab: the next `xcodegen ge
 1. Connect the iPad (USB or the same network) and select it as the run destination in Xcode.
 2. Enable **Developer Mode**: Settings > Privacy & Security > Developer Mode, then restart and
    confirm. The option appears only after the iPad has been connected to Xcode once.
-3. Run (⌘R). The first launch is blocked as an untrusted developer: open Settings > General >
-   VPN & Device Management, select your Apple ID under Developer App and tap Trust.
-4. Open shuai from the Home Screen.
+3. Run (⌘R) to install and launch. If iPadOS asks you to trust the developer, go to
+   **Settings → General → VPN & Device Management** and follow the trust prompts.
+4. Open Shuai from the Home Screen.
 
 Continue with [Getting started](getting-started.md).
 
-## Re-signing every 7 days
+## Update or renew signing
 
-A profile from a free account expires after 7 days; the app icon stays but the app no longer
-launches.
-
-- Run the project from Xcode again. The same bundle id updates in place, so hosts, keys and
-  settings are kept.
-- No need to rerun `build-agent.sh` or `build-xcframework.sh` unless the sources changed.
-- Free accounts limit how many new App IDs you can register per week and how many self-signed
-  apps can be installed at once: do not change the bundle id often.
-- Deleting the app also deletes its Keychain items (your private keys). Keep a copy of any key you
-  cannot regenerate.
+- **Update the code.** Sync your checkout, rebuild the Linux agents and the Rust XCFramework, then
+  regenerate the Xcode project. Select the same iPad and run again.
+- **Renew signing.** A Personal Team provisioning profile expires after seven days. Run the project
+  again in Xcode to renew the profile and reinstall the app. You can reuse the built agents and
+  XCFramework if their inputs are unchanged.
+- **Preserve your setup.** Install over the existing copy with the same signing team and bundle
+  identifier to keep access to your hosts, settings and SSH keys.
 
 ## Troubleshooting
 

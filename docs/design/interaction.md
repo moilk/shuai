@@ -192,8 +192,7 @@ The sidebar uses the system bars (no custom floating buttons):
 
 All items go through `AppModel.request`, so they obey the modal rules above. Trade-off: while the
 software keyboard is up (the terminal is focused) it covers the sidebar's bottom bar. Hardware
-keyboard users use ⌘N, ⌘, and the menu bar; with the software keyboard, dismiss it (or tap a sidebar
-row) to reach the bar.
+keyboard users use ⌘N, ⌘, and the menu bar. Dismiss the software keyboard to reach the bar.
 
 The menu bar mirrors the same actions and the keyboard shortcuts for discoverability:
 

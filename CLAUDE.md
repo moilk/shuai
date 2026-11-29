@@ -2,8 +2,7 @@
 
 AI-coding-aware SSH terminal for iPad: Rust core exported via UniFFI, native SwiftUI/UIKit app with a
 libghostty terminal, tmux-native navigation, and a server-side `shuai-agent` fed by a Claude Code
-plugin. Direct SSH, no relay, MIT. Status: v1 feature-complete, real-device QA pending
-(`docs/roadmap.md`).
+plugin. Direct SSH, no relay, MIT. Source installation and ongoing device QA: `docs/roadmap.md`.
 
 ## Repo map
 

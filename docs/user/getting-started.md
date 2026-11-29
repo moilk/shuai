@@ -2,38 +2,27 @@
 
 ![Main window with fixture data: tmux sidebar with badges, terminal, permission card and Claude key strip](../assets/integration.webp)
 
-## 1. Add a host
+## 1. Connect to a host
 
-When Shuai opens, choose a saved host from the sidebar or Quick Switcher (⌘K) to connect.
-If the list is empty, tap **Add your first host** on the welcome screen.
+On the welcome screen, select a saved host from the sidebar or use **Quick Switcher** (⌘K).
 
-Tap the **+** (New Host) in the sidebar's bottom bar (or press ⌘N). Settings is the gear next to it,
-or ⌘,. To disconnect or reconnect later, tap the status icon at the top right of the terminal and
-choose from its menu (or use ⌘W / ⌘R).
-Enter a name, host or IP, port and
-user name, then pick an authentication method:
+To add a host, tap **Add your first host** or **New Host** on the welcome screen, or use the **+**
+in the sidebar (⌘N). Enter a name, address, port and username, then choose an authentication method.
 
-- **SSH key**: a key from the app's key library. With keys in the library a new host defaults to
-  this method (the key is preselected when there is only one); without keys it defaults to
-  **Ask each time**. Choose **SSH key** and tap **Add or Import SSH Key** to create or import a key
-  without closing the host editor.
-- **Password**: stored in the Keychain.
-- **Ask each time**: asked on every connect, kept in memory only and cleared on disconnect. The
-  prompt appears only *after* the server's host key has been verified.
+- **SSH key** uses a key from the library. **Add or Import SSH Key** opens the library inside the
+  editor and selects the key you add. For a new key, add the public key to the server before testing.
+- **Password** stores the password in the Keychain.
+- **Ask each time** prompts when you connect and clears the password from memory on disconnect.
 
-Tap **Test Connection** to verify SSH access before saving a new host. If you enable **Attach to
-tmux**, choose an existing session from the list after the check or enter a new session name.
-Keyboard-interactive authentication (for example one-time codes) is answered in a prompt.
-
-A field's problem is shown under it when you leave the field, and disappears as soon as it is
-fixed. **Save** stays available: with problems it moves to the first invalid field and announces it
-to VoiceOver. **Cancel** with unsaved changes asks whether to discard them, and swiping the sheet
-down does nothing while there are unsaved changes.
+Tap **Test Connection**, verify the server's fingerprint if prompted, and complete authentication.
+Keyboard-interactive prompts, such as one-time codes, appear during the check. With **Attach to
+tmux** on, select an existing session from the results or enter a name for a new one. Tap **Save**
+after the check succeeds. Changing the server or credentials requires another check.
 
 ## 2. Keys
 
-Open the key library from Settings > **Keys** (or the app menu's Keys…, or Add or Import SSH Key in the host editor; Back returns to where you were), then
-**Add Key**:
+Open **Settings → SSH → Keys**, then tap **Add Key**. The same library is available from the host
+editor and the app menu.
 
 - **Generate ed25519 key** / **Generate ECDSA P-256 key**: created on the iPad.
 - **Import from Files…** / **Paste private key…**: supported formats are
@@ -72,49 +61,26 @@ server reinstall; otherwise treat it as a possible man-in-the-middle).
 
 ## 4. tmux
 
-"Attach to tmux" is on by default with the session name `shuai`. On connect the app runs
-`tmux -u new -A -s '<name>'` directly on the PTY channel: it attaches if the session exists and
-creates it otherwise. An optional **Startup command** runs only when the session is created.
+**Attach to tmux** is on by default. Shuai opens the named session or creates it if needed.
+An optional **Startup command** runs when tmux creates the session. If tmux is unavailable, Shuai
+opens a shell and shows a notice. You can turn off tmux per host.
 
-- **Reconnect**: when the network drops or the app returns from the background, shuai reconnects
-  and reattaches to the same session. Programs on the server (Claude included) keep running.
-  While it retries, a bar under the window tabs shows the attempt, a countdown and "typing paused"
-  with **Retry now** and **Cancel**; the last output stays readable and scrollable. A session that
-  ended shows the same kind of bar with **Reconnect**. If connecting fails, a card explains why
-  and offers **Retry** (plus **Edit host** or **Open keys** when that is the fix). While connecting,
-  signing in or confirming the host key, a card with **Cancel** is shown.
-- **No tmux on the server**: if `tmux` is not found, the app opens a plain login shell on the same
-  connection and shows a notice that stays until you dismiss it. Later automatic reconnects of that session skip
-  tmux; a fresh connect tries tmux again.
-- Turn tmux off per host in the host editor.
+- **Navigate.** Browse hosts, sessions, windows and panes in the sidebar, or jump with Quick
+  Switcher (⌘K). Expand a host or session with its chevron. The sidebar remembers your choices.
+- **Manage sessions.** Touch and hold a session, window or pane for its available actions. Touch and
+  hold a host for **Host Details**, connection actions and AI integration.
+- **Reconnect.** When a connection drops, Shuai retries and reattaches to the same tmux session.
+  Output remains available while it retries. Use **Retry now** or **Cancel** in the connection
+  banner. To disconnect or reconnect manually, open the terminal's status menu or use ⌘W / ⌘R.
+  Loss detection can take about 45–60 seconds.
 
-The sidebar shows host > tmux session > window > pane and stays in sync with the server through a
-separate control channel; see [tmux integration](../design/tmux-integration.md). Context menus on
-windows and panes offer rename, new window, split right/down and close (closing always asks).
+With the sidebar collapsed, the window tab strip can show the current session's windows, a session
+picker and a **+** button for a new window. **Settings → Terminal → Window tabs → Automatic** hides
+the strip when there is one window and one session. **Always** shows it whenever the sidebar is
+collapsed or Full Screen is active and the tmux tree is available.
 
-Hosts and sessions have a chevron to collapse or expand their rows. A host and the session shown in
-the terminal start expanded, other sessions collapsed; collapsing never changes which host or window
-is selected, and the app never expands a row by itself. Your choices are remembered per host and
-session name. The session you are viewing is tinted, and only its active window and pane are
-highlighted. A session's context menu offers **Switch to Session** and **New Window** (the new
-window is created in that session, not in the one you are viewing). A host's context menu has **Connect** or
-**Disconnect** (Disconnect also cancels a connect or reconnect in progress; it works without the
-navigation bar, for example in full screen) and groups its AI items under **AI integration**; they are disabled with "Connect to this host first" until
-the host is connected.
-
-With the sidebar collapsed, a window tab strip appears above the terminal: one tab per window of the
-viewed session (the active one highlighted), a **+** button for a new window, and a stack button on
-the left that lists the host's tmux sessions (the viewed one is checked) to switch session or add a
-window. Touch and hold a tab for the same window menu as in the sidebar. Tabs and buttons are at
-least 44 pt and grow with the text size. Settings > Terminal > **Window tabs** is Automatic by
-default, which hides the strip while the viewed session has one window and the host has one session;
-Always keeps it.
-
-**Full Screen** (⌃⌘F or View > Enter Full Screen) hides the navigation bar, status bar and home
-indicator and collapses the sidebar. A small status symbol at the top trailing edge (at the end of the
-window tab strip when that is shown) opens a menu with the host and its state, Disconnect or
-Reconnect, Show Sidebar, Quick Switcher and Exit Full Screen. The symbol is prominent when the
-connection is not healthy or a permission is pending. Full screen is not restored at launch.
+**Full Screen** (⌃⌘F) collapses the sidebar and hides the navigation and system bars. Open the
+status handle to show the sidebar, open Quick Switcher, manage the connection or exit full screen.
 
 ## 5. Keyboard bars
 
@@ -142,14 +108,14 @@ Hardware shortcuts are listed in [Keyboard shortcuts](keyboard-shortcuts.md).
 
 ## 6. Terminal
 
-- Pinch or ⌘+ / ⌘− zooms an open terminal; Settings > Terminal sets the default font size and the
-  theme (Ristretto, the default Monokai Pro Ristretto; Dark; or Light. The theme also colors the sidebar, bars,
-  sheets, cards, notices and the keyboard bar (accent, surfaces, text, error/success/warning) and sets
-  their light or dark appearance; the app does not follow
-  the system appearance).
-- Inline IME composition (including Chinese pinyin), CJK and emoji, mouse reporting, bracketed
-  paste, selection and copy.
-- OSC 52 clipboard writes from the server ask for permission; OSC 9/777 notifications appear as
+- Scroll with touch, a trackpad or a mouse wheel to review output. When tmux handles mouse input,
+  it uses the server's mouse bindings. At the shell prompt, the keyboard's up and down arrow keys
+  still navigate command history.
+- Pinch or use ⌘+ / ⌘− to zoom. **Settings → Terminal** sets the default font size and the theme
+  for the terminal and the app. The themes are Ristretto (default), Dark and Light.
+- The terminal supports inline input methods such as Chinese pinyin, CJK and emoji, mouse reporting
+  and bracketed paste.
+- OSC 52 clipboard writes from the server ask for permission. OSC 9/777 notifications appear as
   in-app banners.
 
 ## Next

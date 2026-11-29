@@ -32,6 +32,9 @@ keyboard**, using Pinyin - Simplified.
   one emoji once.
 - [ ] **A7 Dictation and paste**: dictated text and pasted Chinese text arrive intact; programs with
   bracketed paste (vim, Claude) receive it bracketed.
+- [ ] **A8 Remote UTF-8**: type and run a command containing Chinese characters in both a plain
+  shell and tmux. Confirm the command line and output render the same characters. Record the
+  remote character map (`locale charmap`) if they differ.
 
 ## B. Hardware keyboard
 
@@ -56,6 +59,8 @@ keyboard**, using Pinyin - Simplified.
   permission card's buttons; under Stage Manager the window controls do not hide the handle or the
   tab strip; VoiceOver, Switch Control and Full Keyboard Access reach the handle menu and the
   VoiceOver escape gesture leaves full screen.
+- [ ] **B7 Enter with sidebar open**: open the sidebar during a session, tap the terminal and press
+  Return to submit a command. Confirm the command runs once and the sidebar selection is unchanged.
 
 ## C. Windowing and lifecycle
 
@@ -123,8 +128,7 @@ Prerequisite: **Enable AI integration…** done for the host, `claude` running i
 ## F. Sidebar bottom bar
 
 - [ ] **F1 Software keyboard**: with the terminal focused and the software keyboard up, the bottom
-  bar (New Host, Settings) is covered; dismissing the keyboard (or tapping a sidebar row) brings it
-  back. ⌘N and ⌘, work with a hardware keyboard.
+  bar (New Host, Settings) is covered; dismissing the keyboard brings it back. ⌘N and ⌘, work with a hardware keyboard.
 - [ ] **F2 Portrait overlay sidebar**: in portrait the sidebar is an overlay; the bottom bar sits at
   its bottom, above the home indicator, and New Host and Settings open their sheets.
 - [ ] **F3 Narrowest Stage Manager width**: both bottom-bar items stay visible and tappable (the two
@@ -144,6 +148,17 @@ Prerequisite: **Enable AI integration…** done for the host, `claude` running i
 - [ ] **G3 Connection menu**: the top-right status icon, with its small down arrow, opens a menu with
   the host and state and Disconnect (connected) or Reconnect; nothing disconnects with a single tap
   on the icon, and in the failed state the red cross does not read as a close button.
+
+## H. Host setup and scrollback
+
+- [ ] **H1 Welcome screen**: cold-launch with multiple saved hosts. The welcome screen waits for
+  your selection. Open a host through the sidebar and repeat with Quick Switcher.
+- [ ] **H2 New host**: generate or import a key inside the editor and confirm it is selected when
+  you return. Verify that failed SSH authentication prevents saving. After a successful check,
+  select an existing tmux session, then change the host or chosen key and check again before saving.
+- [ ] **H3 Scrollback**: fill the screen with output. Use touch, a trackpad and a mouse wheel in a
+  plain shell and in tmux with mouse mode off. Each gesture scrolls output. At the live shell prompt,
+  the keyboard's up and down arrows navigate command history.
 
 ## Reporting
 
